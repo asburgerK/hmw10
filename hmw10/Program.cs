@@ -1,56 +1,50 @@
 ﻿using System;
 using System.Collections;
+
 public class BankAccount
 {
-    public int accountNumber;
-    public double balance { get; }
+    public int AccountNumber { get; }
+    public double Balance { get; }
 
     internal BankAccount(int accountNumber)
     {
-        this.accountNumber = accountNumber;
-        balance = 0;
+        AccountNumber = accountNumber;
+        Balance = 0;
     }
 
     internal BankAccount(int accountNumber, double balance)
     {
-        this.accountNumber = accountNumber;
-        this.balance = balance;
+        AccountNumber = accountNumber;
+        Balance = balance;
     }
 }
 
 public class AccountFactory
 {
     private Hashtable accounts = new Hashtable();
+    private int nextAccountNumber = 1;   
 
-
-
-    public string CreateAccount()
+    public int CreateAccount()
     {
-        int accountNumber = accounts.Count + 1;
-        BankAccount account = new BankAccount(accountNumber);
-        accounts.Add(accountNumber, account);
-        return $"Account created successfully. Account Number: {accountNumber}";
+        int number = nextAccountNumber++;
+        accounts.Add(number, new BankAccount(number));
+        return number;
     }
 
-    public string CreateAccount(double initialBalance)
+    public int CreateAccount(double initialBalance)
     {
-        int accountNumber = accounts.Count + 1;
-        BankAccount account = new BankAccount(accountNumber, initialBalance);
-        accounts.Add(accountNumber, account);
-        return $"Account created successfully. Account Number: {accountNumber}, Initial Balance: {initialBalance}";
+        int number = nextAccountNumber++;
+        accounts.Add(number, new BankAccount(number, initialBalance));
+        return number;
     }
 
-    public string DeleteAccount(int accountNumber)
+    public bool CloseAccount(int accountNumber)
     {
-        if (accounts.ContainsKey(accountNumber))
-        {
-            accounts.Remove(accountNumber);
-            return $"Account number {accountNumber} deleted successfully.";
-        }
-        else 
-        {
-            return $"Account number {accountNumber} does not exist.";
-        }
+        if (!accounts.ContainsKey(accountNumber))
+            return false;
+
+        accounts.Remove(accountNumber);
+        return true;
     }
 }
 
@@ -58,10 +52,10 @@ public class Program
 {
     public static void Main(string[] args)
     {
-        AccountFactory accountFactory = new AccountFactory();
-        Console.WriteLine(accountFactory.CreateAccount());
-        Console.WriteLine(accountFactory.CreateAccount(1000.50));
-        Console.WriteLine(accountFactory.DeleteAccount(1));
-        Console.WriteLine(accountFactory.DeleteAccount(3));
+        var f = new AccountFactory();
+        int a = f.CreateAccount();          
+        int b = f.CreateAccount(500);       
+        f.CloseAccount(a);                         
+        int c = f.CreateAccount();          
     }
 }
