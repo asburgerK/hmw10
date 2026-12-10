@@ -53,3 +53,15 @@ public class AccountFactory
         }
     }
 }
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        AccountFactory accountFactory = new AccountFactory();
+        Console.WriteLine(accountFactory.CreateAccount());
+        Console.WriteLine(accountFactory.CreateAccount(1000.50));
+        Console.WriteLine(accountFactory.DeleteAccount(1));
+        Console.WriteLine(accountFactory.DeleteAccount(3));
+    }
+}
