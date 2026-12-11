@@ -7,4 +7,10 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Reference Include="BuildLibrary">
+      <HintPath>..\BuildLibrary\BuildLibrary\bin\Debug\net10.0\BuildLibrary.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
 </Project>
